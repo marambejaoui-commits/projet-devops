@@ -1,0 +1,157 @@
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <h1>TaskFlow</h1>
+      <p>Organise ton travail, une tâche à la fois.</p>
+    </div>
+    <span class="app-label">TASK MANAGEMENT</span>
+  </header>
+
+  <!-- STATISTICS -->
+  <section class="stats">
+
+    <div class="stat-card">
+      <span>Total des tâches</span>
+      <h2>{{ tasks.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Terminées</span>
+      <h2>{{ completedCount }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>En cours</span>
+      <h2>{{ pendingCount }}</h2>
+    </div>
+
+  </section>
+
+  <!-- ADD / EDIT TASK FORM -->
+  <section class="form-card">
+
+    <h2>
+      {{ editingId !== null ? 'Modifier une tâche' : 'Ajouter une tâche' }}
+    </h2>
+
+    <form (ngSubmit)="saveTask()">
+
+      <label for="title">Titre</label>
+      <input
+        id="title"
+        type="text"
+        name="title"
+        [(ngModel)]="newTask.title"
+        placeholder="Exemple : Apprendre Angular"
+        required
+      >
+
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="newTask.description"
+        placeholder="Décris ta tâche..."
+        rows="3">
+      </textarea>
+
+      <div class="form-actions">
+
+        <button type="submit" class="primary-btn">
+          {{ editingId !== null ? 'Enregistrer les modifications' : 'Ajouter la tâche' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          *ngIf="editingId !== null"
+          (click)="resetForm()">
+          Annuler
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- TASK LIST -->
+  <section class="tasks-section">
+
+    <h2>Mes tâches</h2>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div *ngIf="tasks.length === 0" class="empty">
+      <h3>Aucune tâche pour le moment</h3>
+      <p>Ajoute ta première tâche pour commencer !</p>
+    </div>
+
+    <div
+      class="task-card"
+      *ngFor="let task of tasks">
+
+      <div class="task-info">
+
+        <h3 [class.completed]="task.completed">
+          {{ task.title }}
+        </h3>
+
+        <p>{{ task.description }}</p>
+
+        <span
+          class="status"
+          [class.done]="task.completed">
+
+          {{ task.completed ? 'Terminée' : 'En cours' }}
+
+        </span>
+
+      </div>
+
+      <div class="task-actions">
+
+        <button
+          type="button"
+          class="complete-btn"
+          (click)="toggleTask(task)">
+
+          {{ task.completed ? 'Réouvrir' : 'Terminer' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="edit-btn"
+          (click)="editTask(task)">
+
+          Modifier
+
+        </button>
+
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="deleteTask(task.id)">
+
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    TaskFlow © 2026 - Gestionnaire de tâches
+  </footer>
+
+</div>

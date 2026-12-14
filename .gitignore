@@ -1,0 +1,23 @@
+
+# Maven / Java
+**/target/
+**/.sonar/
+
+# Angular / Node.js
+**/node_modules/
+**/.angular/
+**/dist/
+
+# IDE
+.vscode/
+**/.idea/
+
+# Fichiers secrets
+.env
+.env.*
+!.env.example
+
+# Logs et fichiers temporaires
+*.log
+.DS_Store
+Thumbs.db
