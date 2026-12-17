@@ -42,8 +42,7 @@ pipeline {
             steps {
                 dir('backend/task-backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh 'mvn sonar:sonar -Dsonar.projectKey=task-management'
-                    }
+                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar -Dsonar.projectKey=task-management'                    }
                 }
             }
         }
