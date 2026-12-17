@@ -1,10 +1,17 @@
 
 package com.maram.taskmanagement.dto;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class TaskRequest {
 
+    @NotBlank(message = "Le titre est obligatoire")
+    @Size(max = 100, message = "Le titre ne doit pas dépasser 100 caractères")
     private String title;
+
+    @Size(max = 500, message = "La description ne doit pas dépasser 500 caractères")
     private String description;
+
     private boolean completed;
 
     public TaskRequest() {

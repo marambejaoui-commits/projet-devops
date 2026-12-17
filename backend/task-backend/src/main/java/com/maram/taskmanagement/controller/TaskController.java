@@ -1,6 +1,6 @@
 
 package com.maram.taskmanagement.controller;
-
+import jakarta.validation.Valid;
 import com.maram.taskmanagement.dto.TaskRequest;
 import com.maram.taskmanagement.dto.TaskResponse;
 import com.maram.taskmanagement.entity.Task;
@@ -57,7 +57,7 @@ public class TaskController {
 
     // POST : ajouter une tâche
     @PostMapping
-    public TaskResponse createTask(@RequestBody TaskRequest request) {
+    public TaskResponse createTask(@Valid @RequestBody TaskRequest request) {
         Task task = toEntity(request);
         return toResponse(taskService.createTask(task));
     }
@@ -66,7 +66,7 @@ public class TaskController {
     @PutMapping("/{id}")
     public TaskResponse updateTask(
             @PathVariable Long id,
-            @RequestBody TaskRequest request) {
+            @Valid @RequestBody TaskRequest request) {
 
         Task task = toEntity(request);
         return toResponse(taskService.updateTask(id, task));
