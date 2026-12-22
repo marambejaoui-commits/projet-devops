@@ -69,11 +69,10 @@ pipeline {
         stage('Docker Build') {
             steps {
                 dir('backend/task-backend') {
-                    sh '''
-                        docker build \
+                    sh docker build \
+                        --build-arg APP_VERSION=${BUILD_NUMBER} \
                         -t ${DOCKER_IMAGE}:${BUILD_NUMBER} \
                         -t ${DOCKER_IMAGE}:latest .
-                    '''
                 }
             }
         }

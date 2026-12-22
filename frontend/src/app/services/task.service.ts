@@ -14,8 +14,7 @@ export interface Task {
 })
 export class TaskService {
 
-  private apiUrl = 'http://localhost:8081/api/tasks';
-
+private apiUrl = 'https://task-management-production-5a14c881.up.railway.app/api/tasks';
   constructor(private http: HttpClient) {}
 
   getTasks(): Observable<Task[]> {
