@@ -8,12 +8,14 @@ pipeline {
 
     stages {
 
+        // 1. Récupérer le code depuis GitHub
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
+        // 2. Compiler le projet Spring Boot
         stage('Compile') {
             steps {
                 dir('backend/task-backend') {
@@ -22,6 +24,7 @@ pipeline {
             }
         }
 
+        // 3. Exécuter les tests unitaires
         stage('Test') {
             steps {
                 dir('backend/task-backend') {
@@ -38,6 +41,7 @@ pipeline {
             }
         }
 
+        // 4. Analyser la qualité du code avec SonarQube
         stage('SonarQube Analysis') {
             steps {
                 dir('backend/task-backend') {
@@ -51,6 +55,7 @@ pipeline {
             }
         }
 
+        // 5. Générer le fichier JAR
         stage('Package') {
             steps {
                 dir('backend/task-backend') {
@@ -59,6 +64,7 @@ pipeline {
             }
         }
 
+        // 6. Vérifier Docker
         stage('Verify Docker') {
             steps {
                 sh 'docker --version'
@@ -66,23 +72,28 @@ pipeline {
             }
         }
 
+        // 7. Construire les images Docker
         stage('Docker Build') {
             steps {
                 dir('backend/task-backend') {
-                    sh docker build \
-                        --build-arg APP_VERSION=${BUILD_NUMBER} \
-                        -t ${DOCKER_IMAGE}:${BUILD_NUMBER} \
-                        -t ${DOCKER_IMAGE}:latest .
+                    sh '''
+                        docker build \
+                            --build-arg APP_VERSION=${BUILD_NUMBER} \
+                            -t ${DOCKER_IMAGE}:${BUILD_NUMBER} \
+                            -t ${DOCKER_IMAGE}:latest .
+                    '''
                 }
             }
         }
 
+        // 8. Vérifier que l'image Docker existe
         stage('Docker Image Verification') {
             steps {
                 sh 'docker image inspect ${DOCKER_IMAGE}:${BUILD_NUMBER}'
             }
         }
 
+        // 9. Envoyer les images vers Docker Hub
         stage('Docker Hub Push') {
             steps {
                 withCredentials([
@@ -94,7 +105,7 @@ pipeline {
                 ]) {
                     sh '''
                         echo "$DOCKERHUB_PASSWORD" | docker login \
-                        -u "$DOCKERHUB_USERNAME" --password-stdin
+                            -u "$DOCKERHUB_USERNAME" --password-stdin
 
                         docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}
                         docker push ${DOCKER_IMAGE}:latest
@@ -104,11 +115,9 @@ pipeline {
                 }
             }
         }
-
-        // Railway deployment will be activated
-        // after configuring the Railway image source and token.
     }
 
+    // Résultat final du pipeline
     post {
         success {
             echo 'CI/CD pipeline: SUCCESS'
